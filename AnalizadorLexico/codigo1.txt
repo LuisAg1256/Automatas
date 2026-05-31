@@ -1,0 +1,3 @@
+INICIO
+suma = a + 10
+FIN

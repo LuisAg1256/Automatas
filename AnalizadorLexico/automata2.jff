@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+    <type>fa</type>
+    <automaton>
+        <state id="0" name="q0"><initial/></state>
+        <state id="1" name="ID"><final/></state>
+        <state id="2" name="NUM"><final/></state>
+        <state id="3" name="OP_RELACIONAL"><final/></state>
+        <state id="4" name="q4"></state> <state id="5" name="OP_ASIGNACION"><final/></state> <state id="13" name="PALABRA_RESERVADA"><final/></state> <state id="18" name="PALABRA_RESERVADA"><final/></state> <state id="29" name="PALABRA_RESERVADA"><final/></state> <state id="6" name="q6"></state><state id="7" name="q7"></state><state id="8" name="q8"></state>
+        <state id="9" name="q9"></state><state id="10" name="q10"></state><state id="11" name="q11"></state><state id="12" name="q12"></state>
+        <state id="14" name="q14"></state><state id="15" name="q15"></state><state id="16" name="q16"></state><state id="17" name="q17"></state>
+        <state id="20" name="q20"></state><state id="21" name="q21"></state><state id="22" name="q22"></state><state id="23" name="q23"></state>
+        <state id="24" name="q24"></state><state id="25" name="q25"></state><state id="26" name="q26"></state><state id="27" name="q27"></state><state id="28" name="q28"></state>
+
+        <transition><from>0</from><to>1</to><read>[a-z]</read></transition>
+        <transition><from>1</from><to>1</to><read>[a-z]</read></transition>
+        <transition><from>0</from><to>2</to><read>[0-9]</read></transition>
+        <transition><from>2</from><to>2</to><read>[0-9]</read></transition>
+        <transition><from>0</from><to>3</to><read>&lt;</read></transition> <transition><from>0</from><to>4</to><read>+</read></transition>
+        <transition><from>4</from><to>5</to><read>+</read></transition> <transition><from>0</from><to>6</to><read>M</read></transition>
+        <transition><from>6</from><to>7</to><read>I</read></transition>
+        <transition><from>7</from><to>8</to><read>E</read></transition>
+        <transition><from>8</from><to>9</to><read>N</read></transition>
+        <transition><from>9</from><to>10</to><read>T</read></transition>
+        <transition><from>10</from><to>11</to><read>R</read></transition>
+        <transition><from>11</from><to>12</to><read>A</read></transition>
+        <transition><from>12</from><to>13</to><read>S</read></transition>
+
+        <transition><from>0</from><to>14</to><read>H</read></transition>
+        <transition><from>14</from><to>15</to><read>A</read></transition>
+        <transition><from>15</from><to>16</to><read>C</read></transition>
+        <transition><from>16</from><to>17</to><read>E</read></transition>
+        <transition><from>17</from><to>18</to><read>R</read></transition>
+
+        <transition><from>0</from><to>20</to><read>F</read></transition>
+        <transition><from>20</from><to>21</to><read>I</read></transition>
+        <transition><from>21</from><to>22</to><read>N</read></transition>
+        <transition><from>22</from><to>23</to><read>M</read></transition>
+        <transition><from>23</from><to>24</to><read>I</read></transition>
+        <transition><from>24</from><to>25</to><read>E</read></transition>
+        <transition><from>25</from><to>26</to><read>N</read></transition>
+        <transition><from>26</from><to>27</to><read>T</read></transition>
+        <transition><from>27</from><to>28</to><read>R</read></transition>
+        <transition><from>28</from><to>29</to><read>A</read></transition>
+        <transition><from>29</from><to>13</to><read>S</read></transition> </automaton>
+</structure>

@@ -1,0 +1,3 @@
+MIENTRAS x < 10 HACER
+  x ++
+FINMIENTRAS

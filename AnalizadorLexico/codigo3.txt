@@ -1,0 +1,3 @@
+SI valor == 2 ENTONCES
+  estado = 1
+FINSI
