@@ -1,17 +1,17 @@
 import xml.etree.ElementTree as ET
 
 def analizador_universal(ruta_jflap, ruta_codigo):
-    # Parseamos el archivo JFLAP (que en el fondo es puro XML)
+    # Parseamos el archivo JFLAP del código XML a código que pueda entender python 
     raiz = ET.parse(ruta_jflap).getroot()
     
-    # Buscamos el estado inicial (el q0 de toda la vida) iterando las etiquetas state
+    # Buscamos el estado inicial q0 iterando las etiquetas state
     inicial = next(e.get('id') for e in raiz.findall('.//state') if e.find('initial') is not None)
 
-    # El truco maestro: guardamos los estados finales con el nombre que le puse en JFLAP
-    # Asi me evito quemar los nombres de los tokens en un diccionario estatico
+    #  guardamos los estados finales con el nombre que le pusimos en JFLAP
+    # Asi no quemamos los nombres de los tokens en un diccionario estatico
     finales = {e.get('id'): e.get('name') for e in raiz.findall('.//state') if e.find('final') is not None}
     
-    # Armamos las transiciones (de donde sale, que lee y a donde va)
+    # Armamos las transiciones, donde le daremos la dirección que seguirá el código es decir de donde sale, que lee y a donde va)
     transiciones = {}
     for t in raiz.findall('.//transition'):
         origen = t.find('from').text
@@ -52,20 +52,20 @@ def analizador_universal(ruta_jflap, ruta_codigo):
         # Si ya no hay a donde ir, toca ver si formamos un token
         if not valido:
             if estado in finales:
-                # Si terminamos en un estado final, bingo! Imprimimos el token
+                # Si terminamos en un estado final, Imprimimos el token
                 print(f"Token: {finales[estado].ljust(18)} | Lexema: {lexema}")
                 
                 # Reiniciamos todo para el siguiente token (no sumamos 'i' para no saltarnos la letra actual)
                 estado = inicial
                 lexema = ""
             else:
-                # ERROR LEXICO: Pa que no se cuelgue en un bucle infinito si meten un caracter raro
+                # Pa que no se cuelgue en un bucle infinito si meten un caracter raro
                 print(f"ERROR LEXICO: No se reconoce el caracter '{c}'")
                 i += 1
                 estado = inicial
                 lexema = ""
 
-    # Por si acaso el archivo termina y nos quedo un ultimo token cargado en memoria
+    # Acaso el archivo termina y nos quedo un ultimo token cargado en memoria
     if estado in finales: 
         print(f"Token: {finales[estado].ljust(18)} | Lexema: {lexema}")
 if __name__ == "__main__":
